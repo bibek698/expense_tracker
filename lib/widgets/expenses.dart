@@ -1,4 +1,5 @@
 import 'package:expense_tracker/widgets/expenses_list/new_expense.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/models/expense.dart';
 import 'package:expense_tracker/widgets/expenses_list/expenses_list.dart';
@@ -28,12 +29,15 @@ class _ExpensesState extends State<Expenses> {
     ),
   ];
 
-  void _openAddExpenseOverlay(){
-    showModalBottomSheet(context: context, builder: (ctx) => NewExpense(onAddExpense: _addExpense,));
+  void _openAddExpenseOverlay() {
+    showModalBottomSheet(
+      isScrollControlled: true,
+      context: context,
+      builder: (ctx) => NewExpense(onAddExpense: _addExpense),
+    );
   }
 
-  void _addExpense(Expense expense){
-    
+  void _addExpense(Expense expense) {
     setState(() {
       _registeredExpenses.add(expense);
     });
@@ -45,13 +49,15 @@ class _ExpensesState extends State<Expenses> {
       appBar: AppBar(
         title: Text('Flutter Expense Tracker'),
         actions: [
-          IconButton(onPressed: _openAddExpenseOverlay,
-           icon: Icon(Icons.add),),
+          IconButton(onPressed: _openAddExpenseOverlay, icon: Icon(Icons.add)),
         ],
       ),
-      body: Column(children: [Text('Chart'), 
-      Expanded(child: ExpensesList(expenses: _registeredExpenses))
-      ]),
+      body: Column(
+        children: [
+          Text('Chart'),
+          Expanded(child: ExpensesList(expenses: _registeredExpenses)),
+        ],
+      ),
     );
   }
 }
